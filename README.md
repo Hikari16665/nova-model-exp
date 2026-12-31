@@ -1,3 +1,30 @@
+# NovaPRED-2 系列
+
+NovaPRED 用在输入法里。每次只预测下一个词元，选中一个候选后，再接着往下猜。
+
+想直接试用，下载**含权重的推理包**就够了。已有 GGUF 的话，下载同一行的推理源码，解压后把权重放在 `predict.py` 旁边。
+
+| 模型 | 纯权重 | 推理源码，不含权重 | 含权重的推理包 |
+| --- | --- | --- | --- |
+| NovaPRED-2L | [GGUF，446 MB](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/NovaPRED-2L.gguf) | [源码 ZIP](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/NovaPRED-2L-inference.zip) | [推理包 ZIP](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/NovaPRED-2L-bundle.zip) |
+| NovaPRED-2U | [GGUF，1.21 GB](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/NovaPRED-2U.gguf) | [源码 ZIP](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/NovaPRED-2U-inference.zip) | [推理包 ZIP](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/NovaPRED-2U-bundle.zip) |
+| NovaPRED-2.1L | [GGUF，446 MB](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/NovaPRED-2.1L.gguf) | [源码 ZIP](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/NovaPRED-2.1L-inference.zip) | [推理包 ZIP](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/NovaPRED-2.1L-bundle.zip) |
+| NovaPRED-2.2M | [GGUF，202 MB](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/NovaPRED-2.2M-Q8_0.gguf) | [源码 ZIP](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/NovaPRED-2.2M-inference.zip) | [推理包 ZIP](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/NovaPRED-2.2M-bundle.zip) |
+
+需另装 Python 3.11 或更新版本，并把 [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) 的 `llama-server` 加入 PATH。解压后，在 `predict.py` 所在目录运行
+
+```bash
+python3 -B predict.py -k 5 "今天晚上一起去"
+```
+
+标点、用字和个人信息占位规则随推理源码提供。单独使用 GGUF 时，输入法需要自行处理这些规则。
+
+模型权重采用 [GPLv3](LICENSES/GPL-3.0-only.txt)。推理代码、接口定义以及实现结构和思路的说明采用 [MIT 许可](inference/LICENSE)。
+
+[推理接口](inference)　[模型来源](NOTICE.md)　[SHA-256 校验表](https://github.com/Hikari16665/nova-model-exp/releases/download/novapred-2/SHA256SUMS)　[全部下载](https://github.com/Hikari16665/nova-model-exp/releases/tag/novapred-2)
+
+---
+
 # NovaPRED-1
 
 NovaPRED-1 是给 Nova 星语输入法做的联想模型。每次只猜下一个词元，最多列出五个候选。你点选其中一项，下一组候选就跟着变。
